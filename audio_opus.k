@@ -1,7 +1,7 @@
 namespace audio_opus;
 
 import std;
-import .internal.core;
+import .internal.audio_opus_core;
 
 struct OpusPacketInfo {
     ok:          bool = false,
@@ -30,7 +30,7 @@ fn decode_voice(packet: const u8[:]) -> OpusPacketInfo {
         return OpusPacketInfo { ok: false, rc: 2, .. };
     }
     let fc = if code == 0 { 1 } else { 2 };
-    let spf = core::toc_frame_samples(cfg);
+    let spf = audio_opus_core::toc_frame_samples(cfg);
     return OpusPacketInfo {
         ok:          true,
         rc:          0,

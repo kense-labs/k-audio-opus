@@ -1,4 +1,4 @@
-namespace core;
+namespace audio_opus_core;
 
 import std;
 
