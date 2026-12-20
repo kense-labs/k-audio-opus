@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K Opus 低延迟语音帧 TOC 字节解析器，提取声道标志、帧码(0..3)与 48kHz 帧样本数(480/960/1920/2880)。",
+  "domain": "空包、TOC 帧时长码与声道标志共 24 组 Opus 语音帧验证。",
+  "mutant": [
+    "    if packet.len < 2 {",
+    "    if packet.len < 1 {"
+  ]
+}
