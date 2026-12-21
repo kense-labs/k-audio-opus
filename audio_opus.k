@@ -11,14 +11,14 @@ struct OpusPacketInfo {
     samples_48k: i64  = 0,
 }
 
-fn opus_diagnostic(rc: i64) -> const u8[:] {
+inline fn opus_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "incomplete_opus_packet"; }
     if rc == 2 { return "unsupported_vbr_frame_code"; }
     return "unknown_error";
 }
 
-fn decode_voice(packet: const u8[:]) -> OpusPacketInfo {
+inline fn decode_voice(packet: const u8[:]) -> OpusPacketInfo {
     if packet.len < 2 {
         return OpusPacketInfo { ok: false, rc: 1, .. };
     }
